@@ -1,0 +1,100 @@
+.notFound {
+    display: grid;
+    min-height: 520px;
+    padding-block: 64px;
+    place-items: center;
+    background-color: var(--silver-white);
+}
+
+.card {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px;
+    border: 1px solid #f1f1f1;
+    border-radius: 27px;
+    background-color: var(--promo-item);
+    text-align: center;
+}
+
+.icon {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    border: 4px solid rgba(89, 177, 122, 0.18);
+    border-radius: 50%;
+}
+
+.icon::before,
+.icon::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--green);
+    content: '';
+}
+
+.icon::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.icon::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.code {
+    margin-bottom: 8px;
+    color: var(--green);
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.title {
+    margin-bottom: 10px;
+    color: var(--medicine-stores);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.message {
+    margin-bottom: 24px;
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.link {
+    padding: 12px 24px;
+    border-radius: 12px;
+    background-color: var(--green);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+}
+
+.link:hover {
+    background-color: #4a9e69;
+}
+
+.link:focus-visible {
+    outline: 2px solid var(--medicine-stores);
+    outline-offset: 3px;
+}
+
+@media (max-width: 374px) {
+    .card {
+        padding-inline: 16px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+}

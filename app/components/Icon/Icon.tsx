@@ -2,7 +2,7 @@ import css from './Icon.module.css'
 
 type iconProps = {
     className?: string;
-    variant: 'burger' | 'close' | 'star' | 'location' | 'phone' | 'lightning';
+    variant: 'burger' | 'close' | 'star' | 'location' | 'phone' | 'lightning' | 'burgerGreen' | 'cart' | 'filter' | 'search' | 'string';
     style?: React.CSSProperties;
     onClick?: ()=> void; 
 }

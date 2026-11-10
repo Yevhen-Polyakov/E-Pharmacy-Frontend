@@ -1,0 +1,51 @@
+.userBar{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.cartWrap{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100%;
+    padding: 12px;
+    background-color: var(--white);
+    box-shadow: 0 -1px 7px 0 var(--box-shadow-cart); 
+    width: 40px;
+    height: 40px;
+}
+
+.cartCount{
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    display: grid;
+    min-width: 18px;
+    height: 18px;
+    padding-inline: 4px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--background-pharmacy);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.userName{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background-pharmacy);
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 140%;
+    color: var(--green);
+    width: 40px;
+    height: 40px;
+}

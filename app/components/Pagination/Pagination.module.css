@@ -1,0 +1,69 @@
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin: 16px 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pagination li {
+    border-radius: 100%;
+    border: 1px solid var(--paginationBorder);
+    cursor: pointer;
+    padding: 9px 13px;
+    width: 35px;
+    height: 35px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pagination li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--medicine-stores);
+}
+
+.pagination li a.arrow,
+.edgeButton {
+    color: var(--medicine-stores);
+}
+
+.pagination li a.disabledArrow{
+    color: var(--grey);
+}
+
+.pagination li:not(.disabled):hover {
+  background-color: var(--hoverPagination);
+}
+
+.pagination li.disabled {
+  cursor: default;
+}
+
+.pagination li.active:hover {
+  background-color: var(--green);
+}
+
+.active {
+  background-color: var(--green);
+}
+
+.active a {
+  color: var(--white) !important;
+  font-weight: 500;
+}

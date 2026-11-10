@@ -1,0 +1,63 @@
+.error {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    padding: 18px 20px;
+    border: 1px solid rgba(232, 80, 80, 0.18);
+    border-radius: 16px;
+    background-color: var(--white);
+}
+
+.icon {
+    display: grid;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--pink);
+    color: var(--red);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title {
+    color: var(--medicine-stores);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.message {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.retry {
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background-color: var(--green);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+}
+
+.retry:hover {
+    background-color: #4a9e69;
+}
+
+.retry:focus-visible {
+    outline: 2px solid var(--medicine-stores);
+    outline-offset: 3px;
+}

@@ -1,14 +1,26 @@
 'use client'
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Button from "../Button/Button"
 import Icon from "../Icon/Icon"
 import css from './BurgerMenu.module.css'
 import UserNav from "../UserNav/UserNav"
 import AuthSection from "../AuthenticationLinks/AuthenticationLinks"
 
-const BurgerMenu = () => {
+type BurgerMenuProps = {
+    iconVariant: 'burger' | 'burgerGreen'
+}
+
+const BurgerMenu = ({ iconVariant }: BurgerMenuProps) => {
     const [isOpen, setIsOpen] = useState(false)
+
+    useEffect(()=> {
+        document.body.style.overflow = isOpen ? 'hidden' : ''
+
+        return ()=> {
+            document.body.style.overflow = ''
+        }
+    }, [isOpen])
 
     const handleCloseMenu = () => {
         setIsOpen(false)
@@ -27,7 +39,7 @@ const BurgerMenu = () => {
                 onClick={()=> setIsOpen(true)}
                 aria-expanded={isOpen}
                 aria-label="Open Burger">
-                 <Icon variant="burger"/>   
+                 <Icon variant={iconVariant}/>
             </Button>
 
             {isOpen && (

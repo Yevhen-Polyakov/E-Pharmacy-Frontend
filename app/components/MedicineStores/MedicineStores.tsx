@@ -4,10 +4,12 @@ import { useQuery } from '@tanstack/react-query'
 import ListOfStores from '../ListOfStores/ListOfStores'
 import css from './MedicineStores.module.css'
 import { getMedicineStores } from '@/lib/api'
+import Loader from '../Loader/Loader'
+import ErrorMessage from '../ErrorMessage/ErrorMessage'
 
 const MedicineStores = () => {
 
-    const {data, isError, isLoading,}= useQuery({
+    const {data, error, isError, isLoading, refetch}= useQuery({
        queryKey:['nearest'],
        queryFn: getMedicineStores 
     });
@@ -19,9 +21,15 @@ const MedicineStores = () => {
                 <p className={css.text}>Search for Medicine, Filter by your location</p>
             </div>
 
-            {isLoading && <p>...loading</p>}
-            {isError && <p>An ERROR</p>}
-            <ListOfStores data={data ?? []}/>
+            {isLoading && <Loader />}
+            {isError && (
+                <ErrorMessage
+                    title="Pharmacies could not be loaded"
+                    error={error}
+                    reset={() => { void refetch() }}
+                />
+            )}
+            {!isLoading && !isError && <ListOfStores data={data ?? []}/>}
 
 
         </section>

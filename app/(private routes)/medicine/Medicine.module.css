@@ -1,0 +1,12 @@
+.medicine{
+    background-color: var(--silver-white);
+    padding-block: 59px 80px;
+}
+
+.title{
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--medicine-stores);
+    margin-bottom: 40px;
+}

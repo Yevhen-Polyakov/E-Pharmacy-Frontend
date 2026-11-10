@@ -1,0 +1,23 @@
+.header{
+    background-color: var(--silver-white);
+    padding-top: 25px;   
+}
+
+.headerWrap{
+    display: flex;
+    align-items: center;
+}
+
+.wrapLogo{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+}
+
+.logoText{
+    font-family: var(--font-family);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--medicine-stores);
+}

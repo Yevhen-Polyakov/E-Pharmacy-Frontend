@@ -2,3 +2,54 @@
     width: 32px;
     height: 32px;
 }
+
+.filter{
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    border-radius: 60px;
+    padding: 13px 30px;
+    width: 116px;
+    height: 44px;
+    background-color: var(--green);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 129%;
+    color: var(--white);
+}
+
+.addCard{
+    background-color: var(--green);
+    border-radius: 24px;
+    width: 108px;
+    height: 34px;
+    padding: 10px 16px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1;
+    text-align: center;
+    color: var(--white);
+}
+
+.edgeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border: 1px solid var(--paginationBorder);
+    border-radius: 50%;
+    font-size: 14px;
+    color: var(--medicine-stores);
+}
+
+.edgeButton:not(:disabled):hover {
+    background-color: var(--paginationBorder);
+}
+
+.edgeButton:disabled {
+    color: var(--grey);
+    cursor: default;
+}

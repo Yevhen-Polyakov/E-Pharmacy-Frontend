@@ -5,12 +5,13 @@ import Image from 'next/image';
 
 type Props = {
     data: NearestMedicine[];
+    showAll?: boolean;
 }
-const ListOfStores = ({data}: Props) => {
+const ListOfStores = ({data, showAll = false}: Props) => {
 
     return (
         <ul className={css.list}>
-            {data.map((pharmacy)=> (
+            {(showAll ? data.slice(0, 8) : data.slice(0, 6)).map((pharmacy)=> (
                 <li 
                     className={css.pharmacyCart} 
                     key={pharmacy._id}>
@@ -64,9 +65,8 @@ const ListOfStores = ({data}: Props) => {
                             height={34}
                             alt='line img'
                         />
-
                 </li>
-            )).slice(0, 6)}
+            ))}
             
         </ul>
     )

@@ -4,9 +4,11 @@ import { useQuery } from '@tanstack/react-query'
 import css from './Reviews.module.css'
 import { getReviews } from '@/lib/api'
 import Image from 'next/image'
+import Loader from '../Loader/Loader'
+import ErrorMessage from '../ErrorMessage/ErrorMessage'
 
 const Reviews = () => {
-    const {data, isLoading, isError}= useQuery({
+    const {data, error, isLoading, isError, refetch}= useQuery({
         queryKey: ['reviews'],
         queryFn: getReviews
     })
@@ -18,10 +20,16 @@ const Reviews = () => {
                 <p className={css.text}>Search for Medicine, Filter by your location</p>
             </div>
 
-            <ul className={css.list}>
-            {isLoading && <p>...Loading</p>}
-            {isError && <p>Error!</p>}
+            {isLoading && <Loader />}
+            {isError && (
+                <ErrorMessage
+                    title="Reviews could not be loaded"
+                    error={error}
+                    reset={() => { void refetch() }}
+                />
+            )}
 
+            <ul className={css.list}>
             {data?.map((reviews)=> (
 
                 <li key={reviews._id} className={css.item}>

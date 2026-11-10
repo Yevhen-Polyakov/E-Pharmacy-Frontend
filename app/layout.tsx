@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import TanstackProvider from "./components/TanstackProvider/TanstackProvider";
+import css from './layout.module.css'
 
 const geInter = Inter({
   subsets: ["latin",],
@@ -31,7 +32,7 @@ export default function RootLayout({ children, modal }: LayoutProps) {
       <body>
         <TanstackProvider> 
           <Header/>
-            <main>
+            <main className={css.main}>
               {children}
               {modal}
             </main>

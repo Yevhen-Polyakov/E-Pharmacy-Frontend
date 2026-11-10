@@ -1,40 +1,16 @@
-import Link from 'next/link'
-import css from './Header.module.css'
-import BurgerMenu from '../BurgerMenu/BurgerMenu'
-import Image from 'next/image'
+'use client'
+import HeaderHome from '../HeaderHom/HeaderHome'
+import { usePathname } from 'next/navigation'
+import HeaderMain from '../HeaderMain/HeaderMain'
 
 const Header = () => {
-    return (
-        <header className={`${css.header} container `}>
-            
-            <div className={css.headerWrap}>
-                <div className={css.wrapLogo}>
-                    <Link href="/" aria-label='Home'>
-                        <picture>
-                            <source 
-                                srcSet='/logo-mobile2x.webp'
-                                media='(min-resolution: 2dppx)'/>
+    const pathname = usePathname()
 
-                            <Image 
-                                className={css.logo}
-                                src='/logo-mobile1x.webp'
-                                alt='Hero Img'
-                                width={32}
-                                height={32}
-                                loading="eager"/>    
-                        </picture>
-                    </Link>
+    return pathname === '/' ? <HeaderHome/> : <HeaderMain/>
 
-                    <span className={css.logoText}>E-Pharmacy</span>
-
-                </div>
-
-                <BurgerMenu/>
-            </div>
-            
-        </header>
+    
       
-    )
+    
 }
 
 export default Header

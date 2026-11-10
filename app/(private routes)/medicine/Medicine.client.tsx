@@ -1,0 +1,72 @@
+'use client'
+
+import MedicineFilters from '@/app/components/MedicineFilters/MedicineFilters'
+import css from './Medicine.module.css'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { getProducts } from '@/lib/api'
+import ProductList from '@/app/components/ProductList/ProductList'
+import NoProductsFound from '@/app/components/NoProductsFound/NoProductsFound'
+import Loader from '@/app/components/Loader/Loader'
+import ErrorMessage from '@/app/components/ErrorMessage/ErrorMessage'
+import { useState } from 'react'
+import { Category } from '@/types/type'
+import Pagination from '@/app/components/Pagination/Pagination'
+
+const MedicineClient = () => {
+    const [search, setSearch] = useState('')
+    const [category, setCategory] = useState('')
+    const [currentPage, setCurrentPage] = useState(1)
+
+     const categories: Category[] = [
+        'Head',
+        'Leg',
+        'Hand',
+        'Dental Care',
+        'Medicine',
+        'Skin Care',
+    ]
+
+    const {data, error, isError, isPending, isSuccess, isPlaceholderData, refetch} = useQuery({
+        queryKey: ['product', search, category, currentPage],
+        queryFn: () =>  getProducts(search, category, currentPage),
+        placeholderData: keepPreviousData,
+        retry: false,
+    })
+
+    const totalPages = data?.totalPages ?? 0
+
+    return (
+        <div className={`${css.medicine} container`}>
+            <h2 className={css.title}>Medicine </h2>
+
+            <MedicineFilters
+                categories={categories}
+                onSearch={setSearch}
+                onFilter={setCategory}
+            />
+            {!isError && (isPending || isPlaceholderData) && <Loader />}
+            {isError && (
+                <ErrorMessage
+                    title="Products could not be loaded"
+                    error={error}
+                    reset={() => { void refetch() }}
+                />
+            )}
+            {!isPending && !isPlaceholderData && !isError && data && (
+                data.products.length > 0
+                    ? <ProductList data={data.products}/>
+                    : <NoProductsFound />
+            )}
+
+            {isSuccess && !isPlaceholderData && totalPages > 1 && (
+                <Pagination
+                    totalPages={totalPages}
+                    currentPage={currentPage}
+                    onPageChange={setCurrentPage}/>
+            )}
+
+        </div>
+    )
+}
+
+export default MedicineClient

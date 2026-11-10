@@ -1,0 +1,64 @@
+.productItem{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.img{
+    width: 100%;
+    border: 1.15px solid var(--borderCard);
+    border-radius: 20px;
+    padding: 14px 18px;
+    background-color: var(--productCard);
+}
+
+.cardInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.nameWrap{
+    display: flex;
+    justify-content: space-between;
+}
+
+.titleWrap{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.name{
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--medicine-stores);
+}
+
+.price{
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 140%;
+    color: var(--medicine-stores);
+}
+
+.suppliers{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--suppliers); 
+}
+
+.footerCard{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link{
+    text-decoration: underline;
+}
