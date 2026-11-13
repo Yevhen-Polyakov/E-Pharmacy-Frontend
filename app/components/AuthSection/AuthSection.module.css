@@ -1,0 +1,39 @@
+.auth{
+    position: relative;
+}
+
+.marginBottom{
+    margin-bottom: 106px;
+}
+
+.titleWrap{
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.title{
+    max-width: 325px;
+    
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--medicine-stores);
+}
+
+.span{
+    color: var(--green);
+}
+
+.img{
+    position: absolute;
+    top: -42%;
+    right: 6%;
+}
+
+@media (max-width: 365px) {
+    .img {
+       top: -65%;
+       right: 3%;
+    }  
+}
+

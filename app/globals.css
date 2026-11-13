@@ -1,3 +1,5 @@
+@import 'modern-normalize';
+
 :root {
   --green: #59b17a;
   --hoverGreen: #3f945f;

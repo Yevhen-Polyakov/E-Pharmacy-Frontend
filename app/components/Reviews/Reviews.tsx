@@ -2,10 +2,11 @@
 
 import { useQuery } from '@tanstack/react-query'
 import css from './Reviews.module.css'
-import { getReviews } from '@/lib/api'
+
 import Image from 'next/image'
 import Loader from '../Loader/Loader'
 import ErrorMessage from '../ErrorMessage/ErrorMessage'
+import { getReviews } from '@/lib/clientApi'
 
 const Reviews = () => {
     const {data, error, isLoading, isError, refetch}= useQuery({

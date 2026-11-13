@@ -6,11 +6,11 @@ import HeaderMain from '../HeaderMain/HeaderMain'
 const Header = () => {
     const pathname = usePathname()
 
-    return pathname === '/' ? <HeaderHome/> : <HeaderMain/>
+    if (pathname.includes('/login') || pathname.includes('/register')) {
+        return null
+    }
 
-    
-      
-    
+    return pathname === '/' ? <HeaderHome/> : <HeaderMain/>
 }
 
 export default Header

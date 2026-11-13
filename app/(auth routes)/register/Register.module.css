@@ -1,0 +1,12 @@
+.registerPage{
+    position: relative;
+    padding-top: 25px;
+    background-color: var(--silver-white);
+    height: 100vh;
+}
+
+.formLine{
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+}

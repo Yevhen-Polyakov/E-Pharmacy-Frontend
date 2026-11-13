@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import {Inter} from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
+import TanstackProvider from "./components/TanstackProvider/TanstackProvider";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import TanstackProvider from "./components/TanstackProvider/TanstackProvider";
 import css from './layout.module.css'
+import AuthProvider from "./components/AuthProvider/AuthProvider";
 
 const geInter = Inter({
   subsets: ["latin",],
@@ -30,13 +32,16 @@ export default function RootLayout({ children, modal }: LayoutProps) {
   return (
     <html lang="en" className={`${geInter.variable}`}>
       <body>
-        <TanstackProvider> 
-          <Header/>
+        <TanstackProvider>
+          <AuthProvider>
+            <Header/>
             <main className={css.main}>
               {children}
               {modal}
             </main>
-          <Footer/>
+            <Footer/>
+            <Toaster/>
+          </AuthProvider>
         </TanstackProvider>
       </body>
     </html>

@@ -3,9 +3,10 @@
 import { useQuery } from '@tanstack/react-query'
 import ListOfStores from '../ListOfStores/ListOfStores'
 import css from './MedicineStores.module.css'
-import { getMedicineStores } from '@/lib/api'
+
 import Loader from '../Loader/Loader'
 import ErrorMessage from '../ErrorMessage/ErrorMessage'
+import { getMedicineStores } from '@/lib/clientApi'
 
 const MedicineStores = () => {
 

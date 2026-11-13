@@ -3,7 +3,7 @@
 import MedicineFilters from '@/app/components/MedicineFilters/MedicineFilters'
 import css from './Medicine.module.css'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { getProducts } from '@/lib/api'
+
 import ProductList from '@/app/components/ProductList/ProductList'
 import NoProductsFound from '@/app/components/NoProductsFound/NoProductsFound'
 import Loader from '@/app/components/Loader/Loader'
@@ -11,6 +11,7 @@ import ErrorMessage from '@/app/components/ErrorMessage/ErrorMessage'
 import { useState } from 'react'
 import { Category } from '@/types/type'
 import Pagination from '@/app/components/Pagination/Pagination'
+import { getProducts } from '@/lib/clientApi'
 
 const MedicineClient = () => {
     const [search, setSearch] = useState('')

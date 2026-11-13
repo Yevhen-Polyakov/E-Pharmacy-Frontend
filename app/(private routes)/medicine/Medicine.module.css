@@ -1,6 +1,7 @@
 .medicine{
     background-color: var(--silver-white);
     padding-block: 59px 80px;
+    min-height: 100vh;
 }
 
 .title{

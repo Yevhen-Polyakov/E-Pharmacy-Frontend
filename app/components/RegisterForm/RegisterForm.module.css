@@ -1,0 +1,45 @@
+
+.formWrap{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 10;
+}
+.input{
+    background-color: var(--white);
+    border: 1px solid rgba(29, 30, 33, 0.1);
+    border-radius: 60px;
+    width: 100%;
+    padding: 13px 18px;
+}
+
+input:focus{
+    outline: none;
+}
+
+.error{
+    color: var(--red);
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.link{
+    display: inline-block;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--placeholder);
+    text-decoration: none;
+    text-align: center;
+    width: 100%;
+    transition: color 0.2s ease;
+    position: relative;
+    z-index: 10;
+}
+
+.link:hover {
+    color: var(--green);
+    text-decoration: underline;
+}

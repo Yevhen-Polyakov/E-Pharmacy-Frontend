@@ -35,3 +35,27 @@ export type Products = {
 
 export type Category = 'Head' |'Leg' | 'Hand' | 'Dental Care' | 'Medicine' | 'Skin Care';
 
+export type RegisterRequest = {
+    username: string;
+    email: string;
+    phone: string;
+    password: string;
+}
+
+export type LoginRequest = {
+    email: string;
+    password: string;
+}
+
+export type User = {
+    _id: string;
+    username: string;
+    email: string,
+    phone: string;
+    password: string;
+
+}
+
+export type ChecksSessionRequest = {
+    success: boolean;
+}
