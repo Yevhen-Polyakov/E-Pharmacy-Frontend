@@ -16,6 +16,7 @@
     width: 16px;
     height: 16px;
     fill: currentColor;
+    flex-shrink: 0;
 }
 
 .location{
@@ -56,7 +57,61 @@
     height: 16px;
 }
 
+@media screen and (min-width:768px) {
+    .search{
+        right: 8%;
+    }
+}
+
 .string{
     width: 10px;
     height:10px;
+}
+
+.closeModal{
+    position: absolute;
+    top: 21px;
+    right: 21px;
+    width: 20px;
+    height: 20px;
+    color: var(--dark);
+}
+
+@media screen and (min-width: 768px){
+    .closeModal{
+        width: 24px;
+        height: 24px;
+        top: 20px;
+        right: 20px;
+    }
+}
+
+.minus{
+    width: 13px;
+    height: 2px;
+}
+
+.plus{
+    width: 18px;
+    height: 18px;
+}
+
+.facebook{
+    width: 8px;
+    height: 20px;
+}
+
+.instagram{
+    width: 22px;
+    height: 22px;
+}
+
+.youtube{
+    width: 24px;
+    height: 17px;
+}
+
+.transparent{
+    width: 16px;
+    height: 16px;
 }

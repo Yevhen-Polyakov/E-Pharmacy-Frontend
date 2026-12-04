@@ -1,0 +1,37 @@
+.medicine{
+    background-color: var(--silver-white);
+    padding-block: 59px 80px;
+    min-height: 100vh;
+}
+
+@media screen and (min-width: 768px) {
+    .medicine{
+        padding-block: 80px 120px;
+    }
+}
+
+@media screen and (min-width: 1440px){
+    .medicine{
+        padding-block: 100px 120px;
+    }
+}
+
+.title{
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--medicine-stores);
+    margin-bottom: 40px;
+}
+
+@media screen and (min-width: 768px) {
+    .title{
+        margin-bottom: 32px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .title{
+        margin-bottom: 40px;
+    }
+}

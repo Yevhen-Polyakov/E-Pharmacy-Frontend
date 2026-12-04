@@ -1,5 +1,5 @@
-import { ChecksSessionRequest, LoginRequest, NearestMedicine, ProductRes, RegisterRequest, ReviewsResponse, User } from "@/types/type"
-import { nextServer } from "./api"
+import { AddToCartPayload, CartItem, CheckoutData, LoginRequest, NearestMedicine, ProductRes, Products, RegisterRequest, ReviewsResponse, User } from "@/types/type"
+import { nextServer, refreshSession } from "./api"
 
 export const getMedicineStores = async () => {
     const res = await nextServer.get<NearestMedicine[]>('/stores/nearest')
@@ -21,7 +21,12 @@ export const getProducts = async (query?: string, category?: string, page?: numb
         }
     }) 
     return res.data
-}      
+}  
+
+export const getProductId = async(id: string)=> {
+    const res = await nextServer.get<Products>(`/products/${id}`)
+    return res.data
+}
 
 export const register = async(data: RegisterRequest) => {
     const res = await nextServer.post<User>('/user/register', data)
@@ -34,8 +39,7 @@ export const login = async(data: LoginRequest)=> {
 }
 
 export const checkSession = async () => {
-    const res = await nextServer.get<ChecksSessionRequest>('/user/refresh')
-    return res.data.success
+    return refreshSession()
 }
 
 export const getMe = async () => {
@@ -45,4 +49,38 @@ export const getMe = async () => {
 
 export const logout = async () => {
     await nextServer.post('/user/logout')
+}
+
+export const getCart = async()=> {
+    const {data} = await nextServer.get<CartItem[]>('/cart')
+    return data
+}
+
+export const addProductCart = async ({productId, products}: AddToCartPayload) => {
+    const {data} = await nextServer.post<CartItem[]>('/cart/addProduct', {
+        productId,
+        products,
+    })
+
+    return data
+}
+
+export const deleteCartProduct = async (orderProductId: string) => {
+    const res = await nextServer.delete<CartItem>(`cart/${orderProductId}`)
+    return res.data
+    
+}
+
+export const updateCart = async (orderProductId: string, products: string)=>{
+    const {data} = await nextServer.patch('/cart/update', {
+        orderProductId,
+        products,
+    })
+
+    return data
+}
+
+export const checkoutOrder = async(values: CheckoutData)=> {
+    const {data} = await nextServer.post('/cart/checkout', values)
+    return data
 }

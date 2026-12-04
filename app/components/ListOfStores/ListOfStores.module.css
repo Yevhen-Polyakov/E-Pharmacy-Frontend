@@ -4,6 +4,24 @@
     gap: 20px;
 }
 
+@media screen and (min-width: 768px) {
+    .list{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 16px;
+        row-gap: 32px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .list{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 36px;
+        row-gap: 38px;
+    }
+}
+
 .pharmacyCart{
     position: relative;
     padding: 32px 32px 40px 32px;
@@ -11,8 +29,22 @@
     border-radius: 27px;
     background-color: var(--background-pharmacy);
     height: 202px;
-    overflow: hidden;
-    
+    overflow: hidden;  
+}
+
+@media screen and (min-width:768px) {
+    .pharmacyCart{
+        padding: 40px 24px 40px 40px;
+        width: 344px;
+        height: 232px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .pharmacyCart{
+        width: 100%;
+        padding: 40px;
+    }
 }
 
 .headerCart{
@@ -26,6 +58,13 @@
     line-height: 1.4;
     color: var(--medicine-stores);
     width: 132px;
+}
+
+@media screen and (min-width: 768px) {
+    .title{
+        font-size: 20px;
+        width: 100%;
+    }
 }
 
 .number{
@@ -88,6 +127,12 @@
     max-width: 105px;
 }
 
+@media screen and (min-width:768px) {
+    .location{
+        font-size: 16px;
+    }
+}
+
 .lineOne{
     position: absolute;
     top: 97px;
@@ -113,4 +158,24 @@
     width: 108px;
     height: auto;
     pointer-events: none;
+}
+
+@media screen and (min-width:768px) {
+    .lineOne{
+        position: absolute;
+        top: 117px;
+        right: 0;
+    }
+
+    .lineTwo{
+        position: absolute;
+        top: 140px
+
+    }
+
+    .lineThree{
+        position: absolute;
+        top: 196px;
+        right: -10px;
+    }
 }

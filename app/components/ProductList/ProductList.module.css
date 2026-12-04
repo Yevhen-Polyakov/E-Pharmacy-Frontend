@@ -4,3 +4,22 @@
     gap: 20px;
     margin-bottom: 40px;
 }
+
+@media screen and (min-width: 768px) {
+    .productList{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 13px;
+        row-gap: 32px;
+        margin-bottom: 80px;
+
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .productList{
+        grid-template-columns: repeat(4, 1fr);
+        column-gap: 21px;
+        row-gap: 40px;
+    }
+}

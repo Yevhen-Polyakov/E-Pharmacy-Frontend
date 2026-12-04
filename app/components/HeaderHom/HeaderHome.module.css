@@ -1,11 +1,19 @@
 .header{
     background-color: var(--green);
+    box-shadow: 0 1px 0 var(--green);
     padding-top: 25px;   
+}
+
+@media screen and (min-width: 768px) {
+    .header{
+        padding-top: 28px;
+    }
 }
 
 .headerWrap{
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
 .wrapLogo{
@@ -14,9 +22,26 @@
     gap: 12px;
 }
 
+.logo{
+    width: 32px;
+    height: 32px;
+}
+
+@media screen and (min-width: 768px) {
+    .logo{
+        width: 44px;
+        height: 44px;
+    }
+}
+
 .logoText{
-    font-family: var(--font-family);
     font-weight: 600;
     letter-spacing: -0.03em;
     color: var(--white);
+}
+
+@media screen and (min-width: 768px) {
+    .logoText{
+        font-size: 20px;
+    }  
 }

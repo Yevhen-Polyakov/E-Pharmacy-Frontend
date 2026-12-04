@@ -1,6 +1,5 @@
 'use client'
 
-
 import { checkSession, getMe } from "@/lib/clientApi";
 import { useAuthstore } from "@/lib/store/authStore";
 import { useEffect } from "react";

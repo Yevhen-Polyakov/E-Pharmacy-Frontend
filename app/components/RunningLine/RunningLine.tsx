@@ -13,12 +13,12 @@ const RunningLine = () => {
     return(
         <section className={css.features}>
             <div className={css.track}>
-                {[0, 1].map((group)=> (
+                {[0, 1, 2, 3].map((group)=> (
 
                 <ul 
                     className={css.list} 
                     key={group} 
-                    aria-hidden={group === 1}>
+                    aria-hidden={group !== 0}>
 
                     {features.map((feature, index)=> (
                         <li className={css.item} key={index}>

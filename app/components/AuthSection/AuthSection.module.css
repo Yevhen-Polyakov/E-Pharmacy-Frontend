@@ -2,8 +2,37 @@
     position: relative;
 }
 
+@media screen and (min-width: 1440px) {
+    .auth{
+        display: grid;
+        grid-template-columns: minmax(0, 614px) max-content;
+        column-gap: 54px;
+        align-items: center;
+    }
+
+    .login{
+        column-gap: 150px;
+    }
+
+    .marginBottom{
+        grid-column: 1 / -1;
+    }
+}
+
 .marginBottom{
     margin-bottom: 106px;
+}
+
+@media screen and (min-width: 768px) {
+    .marginBottom{
+        margin-bottom: 168px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .marginBottom{
+        margin-bottom: 226px;
+    }
 }
 
 .titleWrap{
@@ -11,13 +40,31 @@
     position: relative;
 }
 
+@media screen and (min-width:768px) {
+    .titleWrap{
+        margin-bottom: 64px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .titleWrap{
+        margin-bottom: 0;
+    }
+}
+
 .title{
     max-width: 325px;
-    
     font-weight: 600;
     font-size: 28px;
     line-height: 1.2;
     color: var(--medicine-stores);
+}
+
+@media screen and (min-width: 768px) {
+    .title{
+        font-size: 54px;
+        min-width: 614px;
+    }
 }
 
 .span{
@@ -32,8 +79,23 @@
 
 @media (max-width: 365px) {
     .img {
-       top: -65%;
-       right: 3%;
+        top: -65%;
+        right: 3%;
     }  
+}
+
+@media screen and (min-width: 768px) {
+    .img{
+        width: 175px;
+        height: 175px;
+        top: -38%;
+        right: 16%;
+    }
+}
+
+@media screen and (min-width) {
+    .img{
+        right: 3%;
+    }
 }
 

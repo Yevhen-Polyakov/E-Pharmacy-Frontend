@@ -9,9 +9,10 @@ import { logout } from '@/lib/clientApi';
 
 
 type AuthProps = {
-    onNavigate: ()=> void;
+    onNavigate?: ()=> void;
+    inBurgerMenu?: boolean;
 }
-const AuthSection = ({onNavigate}: AuthProps) => {
+const AuthSection = ({onNavigate, inBurgerMenu = false}: AuthProps) => {
     const router = useRouter()
     const {isAuthenticated}= useAuthstore()
     const clearIsAuthenticated = useAuthstore((state)=> state.clearIsAuthenticated)
@@ -23,12 +24,12 @@ const AuthSection = ({onNavigate}: AuthProps) => {
     }
 
     return  (
-        <div className={css.wrap}>
+        <div className={`${css.wrap} ${inBurgerMenu ? css.inBurgerMenu : ''}`}>
             { isAuthenticated ? 
             <Button 
             onClick={handleLogout}
                 variant='logout'>
-                logout    
+                Log out    
             </Button> : <ul className={css.list}>
                 <li className={css.item}>
                     <Link 

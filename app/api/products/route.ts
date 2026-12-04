@@ -5,12 +5,16 @@ export async function GET(request: NextRequest) {
     
     try {
         const searchParams = request.nextUrl.searchParams
-        const { data } = await api('/products',{
+        const cookieHeader = request.headers.get('cookie') ?? ''
+        const { data } = await api.get('/products',{
             params: {
                 search: searchParams.get('search') ?? '',
                 page: searchParams.get('page') ?? 1,
                 category: searchParams.get('category') ?? '',
                 perPage: searchParams.get('perPage') ?? 12,
+            },
+            headers:{
+                Cookie: cookieHeader
             }
         })
 
@@ -19,9 +23,9 @@ export async function GET(request: NextRequest) {
     } catch(error){
         return NextResponse.json(
             {
-        error: (error as ApiError).response?.data?.error ?? (error as ApiError).message,
-      },
-      { status: (error as ApiError).status }
+                error: (error as ApiError).response?.data?.error ?? (error as ApiError).message,
+            },
+            { status: (error as ApiError).response?.status ?? 500 }
         )
     }
 }

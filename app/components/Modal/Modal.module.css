@@ -1,0 +1,25 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--backdrop);
+}
+
+.modal {
+    position: relative;
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 343px;
+    width: 100%;
+}
+
+@media screen and (min-width: 768px){
+    .modal{
+        max-width: 463px;
+        padding: 50px 70px;
+    }    
+}

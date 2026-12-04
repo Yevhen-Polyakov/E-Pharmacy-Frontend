@@ -12,6 +12,7 @@ import toast from "react-hot-toast"
 import axios from "axios"
 import { useAuthstore } from "@/lib/store/authStore"
 import { login } from "@/lib/clientApi"
+import useModalStore from "@/lib/store/modalStore"
 
 const LoginSchemaForm = Yup.object().shape({
     email: Yup.string()
@@ -35,7 +36,14 @@ const initialValues: LoginFormValues = {
     password: '',
 }
 
-const LoginForm = ()=> {
+type Props = {
+    redirectTo?: string;
+    onSuccess?: ()=> void;
+    isModal?:boolean;
+}
+
+const LoginForm = ({redirectTo = '/', onSuccess, isModal = false}:Props)=> {
+    const openModal = useModalStore((state)=> state.openModal)
     const router = useRouter()
     const setUser =useAuthstore((state)=> state.setUser)
 
@@ -52,7 +60,8 @@ const LoginForm = ()=> {
             setUser(res)
             toast.success('You are successfully logged in')
             actions.resetForm()
-            router.push('/medicine')
+            onSuccess?.()
+            router.push(redirectTo)
         } catch(error){
             const message = axios.isAxiosError(error) 
                 ? error.response?.data?.error ?? error.response?.data?.message ?? 'Login failed' 
@@ -67,7 +76,7 @@ const LoginForm = ()=> {
             validationSchema={LoginSchemaForm}
             onSubmit={handleSubmit}>
             <Form>
-                <div className={css.formWrap}>
+                <div className={`${css.formWrap} ${isModal ? css.modalFormWrap : ''}`}>
                     <Field className={css.input} type='email' name='email' placeholder='Email address'/>
                     <ErrorMessage name='email' component='span' className={css.error}/>
 
@@ -82,8 +91,16 @@ const LoginForm = ()=> {
                        {mutation.isPending ? 'Logging...' : 'Log in'} 
                 </Button>
 
-                <Link className={css.link} href='/register'>Don&#39;t have an account?</Link>
-                
+                {isModal ? (
+                    <Button
+                        type='button'
+                        variant='modalForm'
+                        onClick={()=> openModal('register')}>
+                        Don&#39;t have an account?
+                    </Button>) : (
+
+                    <Link className={css.link} href='/register'>Don&#39;t have an account?</Link>
+                    )}
 
             </Form>
             

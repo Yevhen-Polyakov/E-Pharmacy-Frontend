@@ -2,7 +2,7 @@ import css from './Button.module.css'
 
 type ButtonProps = {
     children: React.ReactNode;
-    variant?:'burger' | 'close' | 'filter' | 'addCard' | 'edgeButton' | 'form' | 'logout';
+    variant?:'burger' | 'close' | 'filter' | 'addCard' | 'edgeButton' | 'form' | 'logout' | 'addCardDetails' | 'activeDetailsTab' | 'detailsTab' | 'modalForm' | 'delete' | 'countBtn' | 'placeOrder';
     type?: 'button' | 'reset' | 'submit';
     'aria-label'?: string;
     disabled?: boolean;

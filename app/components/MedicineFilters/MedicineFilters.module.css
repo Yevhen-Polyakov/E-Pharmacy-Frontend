@@ -2,15 +2,41 @@
     margin-bottom: 40px;
 }
 
+@media screen and (min-width: 768px) {
+    .filtersWrap{
+        margin-bottom: 32px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .filtersWrap{
+        margin-bottom: 40px;
+    }
+}
+
 .form{
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
+@media screen and (min-width: 768px) {
+    .form{
+        flex-direction: row;
+        gap: 0;
+    }
+}
+
 .searchWrap{
     position: relative;
     width: 100%;
+}
+
+@media screen and (min-width:768px) {
+    .searchWrap{
+        width: 224px;
+        margin-right: 8px;
+    }
 }
 
 .search{
@@ -20,12 +46,24 @@
     width: 100%;
 }
 
+@media screen and (min-width: 768px) {
+    .search{
+        padding: 13px 18px;
+    }
+}
+
 .search:focus{
     outline: none;
 }
 
 .selectWrap{
     position: relative;
+}
+
+@media screen and (min-width: 768px) {
+    .selectWrap{
+        margin-right: 14px;
+    }
 }
 
 .select{
@@ -40,6 +78,13 @@
     font-size: 12px;
     line-height: 1.5;
     color: var(--placeholder);
+}
+
+@media screen and (min-width: 768px) {
+    .select{
+        padding: 13px 18px;
+        width: 214px;
+    }
 }
 
 .selectIcon{

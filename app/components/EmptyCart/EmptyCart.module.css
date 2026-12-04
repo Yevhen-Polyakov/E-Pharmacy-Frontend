@@ -1,0 +1,17 @@
+.empty{
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.title{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--medicine-stores);
+}
+
+.link{
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--green);
+    text-decoration: underline;
+}

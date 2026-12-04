@@ -35,13 +35,19 @@
     color: var(--medicine-stores);
 }
 
+@media screen and (min-width: 768px) {
+    .span{
+        font-size: 16px;
+    }
+}
+
 @keyframes marquee {
     from {
         transform: translateX(0);
     }
 
     to {
-        transform: translateX(-50%);
+        transform: translateX(-25%);
     }
 }
 

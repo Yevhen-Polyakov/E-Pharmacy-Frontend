@@ -3,6 +3,12 @@
     height: 32px;
 }
 
+@media screen and (min-width: 1440px) {
+    .burger{
+        display: none;
+    }
+}
+
 .filter{
     display: flex;
     gap: 9px;
@@ -66,11 +72,18 @@
     margin-bottom: 14px;
 }
 
+@media screen and (min-width: 768px) {
+    .form{
+        width: 323px;
+    }
+}
+
 .form:hover{
     background-color: var(--hoverGreen);  
 }
 
 .logout{
+    border: 1px solid transparent;
     border-radius: 24px;
     background-color: var(--white);
     color: var(--green);
@@ -80,11 +93,19 @@
     transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
 }
 
+@media screen and (min-width: 1440px) {
+    .logout{
+        width: 115px;
+        padding: 16px 32px;
+        border: 1px solid rgba(89, 177, 122, 0.5);
+    }
+}
+
 .logout:hover {
-    border: 2px solid var(--white);
+    border: 1px solid var(--white);
     background-color: var(--green);
     color: var(--white);
-    
+      
 }
 
 .logout:active {
@@ -96,3 +117,94 @@
     outline-offset: 3px;
 }
 
+.addCardDetails{
+    padding: 13px 32px;
+    background-color: var(--green);
+    border-radius: 24px;
+    width: 140px;
+    height: 44px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1;
+    text-align: center;
+    color: var(--white); 
+    transition: background-color 0.3s ease;
+}
+
+.addCardDetails:hover {
+    background-color: var(--hoverGreen);
+}
+
+.activeDetailsTab{
+    border-radius: 40px;
+    padding: 8px 25px;
+    width: 120px;
+    height: 33px;
+    background-color: var(--green);
+    color: var(--white);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.05em;
+}
+
+.detailsTab{
+    width: 102px;
+    border-radius: 40px;
+    padding: 8px 25px;
+    background-color: var(--backgroundReviews);
+    color: var(--green);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.05em;
+}
+
+.modalForm{
+    display: block;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--placeholder); 
+    margin: 0 auto;
+}
+
+.delete{
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.05em;
+    text-align: center;
+    color: var(--red);
+    border-radius: 40px;
+    padding: 8px 12px;
+    background-color: var(--delete);
+    width: 95px;
+}
+
+.countBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+.placeOrder{
+    border-radius: 60px;
+    padding: 13px 32px;
+    background-color: var(--green);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.29;
+    color: var(--white);
+    width: 141px;
+    height: 44px;
+    transition: background-color 250ms ease;
+}
+
+.placeOrder:hover{
+    background-color: var(--hoverGreen);
+}
+
+.placeOrder:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}

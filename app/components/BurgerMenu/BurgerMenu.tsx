@@ -58,7 +58,7 @@ const BurgerMenu = ({ iconVariant }: BurgerMenuProps) => {
                             inBurgerMenu
                             onNavigate={handleCloseMenu}/>
 
-                        <AuthSection onNavigate={handleCloseMenu}/>
+                        <AuthSection inBurgerMenu onNavigate={handleCloseMenu}/>
                     </div>
                 </div>
             )}

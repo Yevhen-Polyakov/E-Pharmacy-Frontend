@@ -5,6 +5,12 @@
     margin-right: 10px;
 }
 
+@media screen and (min-width: 768px) {
+    .userBar{
+        gap: 10px;
+    }
+}
+
 .cartWrap{
     position: relative;
     display: flex;
@@ -16,6 +22,15 @@
     box-shadow: 0 -1px 7px 0 var(--box-shadow-cart); 
     width: 40px;
     height: 40px;
+}
+
+@media screen and (min-width:768px) {
+    .cartWrap{
+        width: 44px;
+        height: 44px;
+        padding: 14px;
+    }
+
 }
 
 .cartCount{
@@ -48,4 +63,11 @@
     color: var(--green);
     width: 40px;
     height: 40px;
+}
+
+@media screen and (min-width:768px) {
+    .userName{
+        width: 44px;
+        height: 44px;
+    }
 }

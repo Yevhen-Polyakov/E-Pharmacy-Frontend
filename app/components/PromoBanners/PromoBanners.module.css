@@ -9,6 +9,23 @@
     gap: 16px;
 }
 
+@media screen and (min-width: 768px) {
+    .promoList{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .promoList{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: none;
+        gap: 28px;
+    }
+}
+
 .promoItem{
     display: flex;
     flex-direction: column;
@@ -22,8 +39,21 @@
     height: 126px;  
 }
 
+@media screen and (min-width: 768px) {
+    .promoItem{
+        max-width: 321px;
+        height: 167px;
+    }
+}
+
 .promoItem:nth-child(2) .footerWrap {
     gap: 16px;
+}
+
+@media screen and (min-width:1440px) {
+    .promoItem{
+        max-width: none;
+    }
 }
 
 .headerWrap{
@@ -48,10 +78,24 @@
     color: var(--green);
 }
 
+@media screen and (min-width: 768px) {
+    .numberBanner{
+       width: 74px;
+       height: 74px;
+       font-size: 28px;
+    }
+}
+
 .title{
     font-weight: 500;
     line-height: 1.4;
     color: var(--dark);
+}
+
+@media screen and (min-width:768px) {
+    .title{
+        font-size: 20px;
+    }
 }
 
 .footerWrap{
@@ -67,9 +111,17 @@
     color: var(--dark);
 }
 
+@media screen and (min-width: 768px) {
+    .number{
+        font-size: 36px;
+
+    }
+}
+
 .link{
     font-weight: 400;
     font-size: 13px;
     line-height: 140%;
     color: var(--grey);
 }
+

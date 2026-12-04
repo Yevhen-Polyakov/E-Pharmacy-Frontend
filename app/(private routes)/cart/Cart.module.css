@@ -1,0 +1,159 @@
+.cartWrap{
+    padding-block: 67px 80px;
+    background-color: var(--silver-white);
+}
+
+@media screen and (min-width:768px) {
+    .cartWrap{
+        padding-block: 80px 120px; 
+    }
+}
+
+.title{
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.14;
+    color: var(--medicine-stores);
+    margin-bottom: 40px;
+}
+
+@media screen and (min-width: 768px) {
+    .title{
+        margin-bottom: 32px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .cartContainer{
+        display: flex;
+        gap: 96px;
+    }
+}
+
+.list{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 445px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+}
+
+.item{
+    min-width: 0;
+    width: 100%;
+}
+
+.item:not(:last-child){
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--paginationBorder);
+}
+
+.cartProductWrap{
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+@media screen and (min-width: 786px) {
+    .cartProductWrap{
+        gap: 20px;
+    }
+}
+
+.img{
+    border: 1.15px solid var(--background-nav);
+    border-radius: 27px;
+    width: 120px;
+    height: 120px;
+    padding: 14px 18px;
+    flex-shrink: 0;
+}
+
+@media screen and (min-width: 768px) {
+    .img{
+        height: 133px;
+    }
+    
+}
+
+.textWrap {
+    flex: 1;
+    min-width: 0;
+}
+
+
+
+@media screen and (min-width: 768px) {
+    .headerTextWrap{
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 38px;
+    }
+}
+
+
+
+.titleWrap{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+@media screen and (min-width: 768px) {
+    .titleWrap{
+        margin-bottom: 0;
+    }
+}
+
+.name{
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--medicine-stores); 
+}
+
+@media screen and (min-width: 768px) {
+   .name{ 
+        font-size: 18px;
+   }
+}
+
+.suppliers{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.1;
+    color: var(--descriptionText);
+}
+
+@media screen and (min-width: 768px) {
+    .suppliers{
+        font-size: 14px;
+    }
+}
+
+.price{
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.1;
+    color: var(--medicine-stores);
+    margin-bottom: 18px;
+}
+
+.countWrap{
+    display: flex; 
+}
+
+.counter{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px;
+    border: 1px solid var(--paginationBorder);
+    border-radius: 60px;
+    width: 95px;
+    height: 32px;
+    margin-right: auto;
+}

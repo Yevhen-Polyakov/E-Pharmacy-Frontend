@@ -7,6 +7,7 @@ import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import css from './layout.module.css'
 import AuthProvider from "./components/AuthProvider/AuthProvider";
+import ModalManager from "./components/ModalManager/ModalManager";
 
 const geInter = Inter({
   subsets: ["latin",],
@@ -25,10 +26,9 @@ export const metadata: Metadata = {
 
 type LayoutProps = {
   children: React.ReactNode;
-  modal?: React.ReactNode;
 }
 
-export default function RootLayout({ children, modal }: LayoutProps) {
+export default function RootLayout({ children,}: LayoutProps) {
   return (
     <html lang="en" className={`${geInter.variable}`}>
       <body>
@@ -37,7 +37,7 @@ export default function RootLayout({ children, modal }: LayoutProps) {
             <Header/>
             <main className={css.main}>
               {children}
-              {modal}
+              <ModalManager/>
             </main>
             <Footer/>
             <Toaster/>

@@ -18,7 +18,7 @@ export async function GET() {
       {
         error: (error as ApiError).response?.data?.error ?? (error as ApiError).message,
       },
-      { status: (error as ApiError).status }
+      { status: (error as ApiError).response?.status ?? 500 }
     )
     }
 }

@@ -8,12 +8,10 @@ import toast from "react-hot-toast";
 import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
 import { useMutation } from "@tanstack/react-query";
 import { useAuthstore } from "@/lib/store/authStore";
 import { register } from "@/lib/clientApi";
-
-
+import useModalStore from "@/lib/store/modalStore";
 
 const RegisterFormSchema = Yup.object().shape({
     username: Yup.string()
@@ -53,7 +51,14 @@ const initialValues: RegisterFormValues ={
     password: '',
 }
 
-const RegisterForm = () => {
+type Props = {
+    redirectTo?: string;
+    onSuccess?: ()=> void;
+    isModal?: boolean;
+}
+
+const RegisterForm = ({redirectTo = '/', onSuccess, isModal = false}: Props) => {
+    const openModal = useModalStore((state)=> state.openModal)
     const router = useRouter()
     const setUser = useAuthstore((state)=> state.setUser)
 
@@ -71,7 +76,8 @@ const RegisterForm = () => {
                 setUser(res)
                 toast.success('You are successfully registered')    
                 actions.resetForm()
-                router.push('/medicine')
+                onSuccess?.()
+                router.push(redirectTo)
                   
             } catch(error) {
                 const message = axios.isAxiosError(error) 
@@ -88,29 +94,49 @@ const RegisterForm = () => {
             onSubmit={handleSubmit}>
 
             <Form>
-                <div className={css.formWrap}>
-                    <Field className={css.input} type='text' name='username' placeholder='User Name'/>
-                    <ErrorMessage name='username' component='span' className={css.error}/>
+                <div className={`${css.formWrap} ${isModal ? css.modalFormWrap : css.registerFormWrap}`}>
+                    <div className={css.field}>
+                        <Field className={css.input} type='text' name='username' placeholder='User Name'/>
+                        <ErrorMessage name='username' component='span' className={css.error}/>
+                    </div>
 
-                    <Field className={css.input} type='email' name='email' placeholder='Email'/>
-                    <ErrorMessage name='email' component='span' className={css.error}/>
+                    <div className={css.field}>
+                        <Field className={css.input} type='email' name='email' placeholder='Email'/>
+                        <ErrorMessage name='email' component='span' className={css.error}/>
+                    </div>
 
-                    <Field className={css.input} type='tel' name='phone' placeholder='Phone'/>
-                     <ErrorMessage name='phone' component='span' className={css.error}/>
+                    <div className={css.field}>
+                        <Field className={css.input} type='tel' name='phone' placeholder='Phone'/>
+                        <ErrorMessage name='phone' component='span' className={css.error}/>
+                    </div>
 
-                    <Field className={css.input} type='password' name='password' placeholder='Password'/> 
-                    <ErrorMessage name='password' component='span' className={css.error}/>
+                    <div className={css.field}>
+                        <Field className={css.input} type='password' name='password' placeholder='Password'/>
+                        <ErrorMessage name='password' component='span' className={css.error}/>
+                    </div>
                 </div>
 
                 <Button
-                    type='submit' 
+                    type='submit'
+                    className={isModal ? undefined : css.registerButton}
                     variant='form'>
                        {mutation.isPending ? 'Registering...' : 'Register'} 
                 </Button>
 
-                <Link className={css.link} href='/login'>Already have an account?</Link>
-                
+                {isModal ? (
+                    
+                    <Button
+                        type='button'
+                        variant='modalForm'
+                        onClick={()=> openModal('login')}>
+                         Already have an account?  
+                    </Button> ) : (
 
+                    <Link className={`${css.link} ${css.registerLink}`} href='/login'>Already have an account?</Link>
+                )}
+
+                
+                
             </Form>
 
         </Formik>

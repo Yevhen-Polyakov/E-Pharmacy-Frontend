@@ -1,0 +1,209 @@
+.orderWrap{
+    background-color: var(--white);
+    border-radius: 27px;
+    padding: 20px 20px 40px 20px;
+    margin-bottom: 80px;
+}
+
+@media screen and (min-width:768px) {
+    .orderWrap{
+        padding: 40px 78px;
+        margin-bottom: 64px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .orderWrap{
+        padding: 40px;
+    }
+}
+
+.textFormWrap{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+@media screen and (min-width: 768px) {
+   .textFormWrap{
+     gap: 14px;
+     margin-bottom: 20px;
+   }
+}
+
+.titleForm{
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--medicine-stores);  
+}
+
+@media screen and (min-width: 768px) {
+    .titleForm{
+        font-size: 20px;
+    }
+}
+
+.text{
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.29;
+    color: var(--descriptionText); 
+}
+
+@media screen and (min-width: 768px) {
+    .text{
+        font-size: 16px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .text{
+        width: 522px;
+    }
+}
+
+.fieldset{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: none;
+    border-bottom: 1px solid var(--box-shadow);
+    padding-bottom: 40px;
+    margin-bottom: 38px;
+}
+
+@media screen and (min-width: 768px) {
+    .fieldset{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 14px;
+        row-gap: 20px;
+        margin-bottom: 40px;
+    }
+}
+
+.field{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.label{
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.29;
+    color: var(--medicine-stores);
+    transform: translateX(20px);
+}
+
+.input{
+    border: 1px solid var(--box-shadow);
+    padding: 13px 18px;
+    margin-bottom: 12px;
+    border-radius: 60px;
+    min-width: 0;
+}
+
+@media screen and (min-width:768px) {
+   .input{ 
+        width: 260px;
+        height: 44px;
+        margin-bottom: 0;
+   }
+}
+
+.input::placeholder{
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(29, 30, 33, 0.6);
+}
+
+@media screen and (min-width: 768px) {
+    .checked{
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+}
+
+.checkLabel{
+    display: flex;
+    gap: 8px;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--medicine-stores);
+}
+
+.checkLabel input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--box-shadow);
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.checkLabel input:checked {
+    border-color: var(--green);
+}
+
+.checkLabel input:checked::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--green);
+}
+
+.totalInfo{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.totalWrap{
+    display: flex;
+    justify-content: space-between;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--medicine-stores);
+    padding: 14px 18px;
+    background-color: var(--total);
+}
+
+@media screen and (min-width: 768px) {
+    .totalWrap{
+        font-size: 18px;
+        padding: 20px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .totalWrap{
+        width: 548px;
+    }
+}
+
+
+
+.error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+@media screen and (min-width: 768px) {
+   .marginBottom{
+        margin-bottom: 40px;
+    } 
+}

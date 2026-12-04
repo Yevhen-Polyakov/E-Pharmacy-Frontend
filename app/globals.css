@@ -4,6 +4,7 @@
   --green: #59b17a;
   --hoverGreen: #3f945f;
   --borderCard: rgba(89, 177, 122, 0.6);
+  --total: #e7f1ed;
   --white: #fff;
   --productCard: #f7f7f7;
   --silver-white: #f7f8fa; 
@@ -17,7 +18,7 @@
   --background-nav: #d9d9d9;
   --borderAuth: rgba(241, 241, 241, 0.5);
   --background-Line: rgba(247, 248, 250, 0.3);
-  --box-shadow: rgba(29, 30, 33, 0.02);
+  --box-shadow: rgba(29, 30, 33, 0.2);
   --promo-item: #fdfdfd;
   --banner-background: rgba(231, 241, 237, 0.4);
   --medicine-stores: #1d1e21;
@@ -28,8 +29,11 @@
   --suppliers: rgba(29, 30, 33, 0.6);
   --paginationBorder: rgba(29, 30, 33, 0.1);
   --hoverPagination: #e9ecef;
-
+  --descriptionText: #6a6a6f;
   --font-family: " Inter", sans-serif;
+  --backgroundReviews: rgba(89, 177, 122, 0.1);
+  --backdrop:rgba(0, 0, 0, 0.4);
+  --delete: rgba(232, 80, 80, 0.1);
 }
 
 * {

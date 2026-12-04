@@ -3,6 +3,7 @@ import css from './HeaderMain.module.css'
 import Image from 'next/image'
 import BurgerMenu from '../BurgerMenu/BurgerMenu'
 import UserBar from '../UserBar/UserBar'
+import AuthSection from '../AuthenticationLinks/AuthenticationLinks'
 
 const HeaderMain = () => {
     return (
@@ -29,6 +30,7 @@ const HeaderMain = () => {
 
                 </div>
                 <UserBar/>
+                <AuthSection/>
 
                 <BurgerMenu iconVariant="burgerGreen"/>
             </div>

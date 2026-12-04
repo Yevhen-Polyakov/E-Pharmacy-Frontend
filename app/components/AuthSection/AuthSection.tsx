@@ -5,11 +5,12 @@ import Image from 'next/image'
 
 type Props = {
     children: React.ReactNode,
+    variant?: 'login',
 }
 
-const AuthSection = ({children}: Props)=> {
+const AuthSection = ({children, variant}: Props)=> {
     return(
-        <section className={authCss.auth}>
+        <section className={`${authCss.auth} ${variant === 'login' ? authCss.login : ''}`}>
 
             <div className={`${css.wrapLogo} ${authCss.marginBottom}`}>
                 <Link href="/" aria-label='Home'>
@@ -33,9 +34,14 @@ const AuthSection = ({children}: Props)=> {
 
             <div className={authCss.titleWrap}>
                 <picture>
+
+                    <source 
+                        srcSet='/tablet-Tablet2x.webp'
+                        media='(min-width: 768px) and  (min-resolution: 2dppx)'/>
+
                     <source 
                         srcSet='/img-tabletMobile2x.webp'
-                        media='(min-resolution: 2dppx)'/>
+                        media='(max-width: 767px) and (min-resolution: 2dppx)'/>
 
                         <Image
                             className={authCss.img}

@@ -13,6 +13,8 @@ export type ReviewsResponse = {
     name: string,
     avatar: string,
     testimonial: string,
+    rating: string,
+    createdAt: string,
 }
 
 export type ProductRes = {
@@ -31,6 +33,7 @@ export type Products = {
     stock: string,
     price: string,
     category: Category,
+    description: string,
 }
 
 export type Category = 'Head' |'Leg' | 'Hand' | 'Dental Care' | 'Medicine' | 'Skin Care';
@@ -58,4 +61,36 @@ export type User = {
 
 export type ChecksSessionRequest = {
     success: boolean;
+}
+
+export type CartItem = {
+    _id: string;
+    productId: string;
+    photo: string;
+    name: string;
+    price: string;
+    suppliers: string;
+    products: string;
+} 
+
+export type Cart = CartItem[] 
+
+export type CartDocument = {
+    _id: string;
+    userId: string;
+    items: CartItem[];
+    __v: number;
+};
+
+export type CheckoutData = {
+    name: string;
+    email: string;
+    phone: string;
+    address: string;
+    payment: string; 
+}
+
+export type AddToCartPayload = {
+    productId: string
+    products: string
 }

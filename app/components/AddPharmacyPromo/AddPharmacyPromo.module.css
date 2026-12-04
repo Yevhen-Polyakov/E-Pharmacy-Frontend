@@ -3,6 +3,7 @@
     background-color: var(--silver-white);
 
 }
+
 .runningLine{
     margin-inline: -20px;
     overflow: hidden;
@@ -13,7 +14,7 @@
 }
 
 @media screen and (min-width: 1440px) {
-    .runningLine { margin-inline: -128px; }
+    .runningLine { margin-inline: -100px; }
 }
 
 .wrap{
@@ -21,6 +22,27 @@
     background-color: var(--green);
     padding: 40px 20px 20px 20px;
     margin-bottom: 40px;
+}
+
+@media screen and (min-width: 768px) {
+    .wrap{
+        padding: 104px 50px 40px 50px;
+        margin-bottom: 64px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .wrap{
+        display: flex;
+        align-items: center;
+        gap: 19px;
+        padding: 40px 40px 40px 80px;
+    }
+
+    .wrap picture{
+        flex: 1;
+        min-width: 0;
+    }
 }
 
 .info{
@@ -36,6 +58,21 @@
     margin-bottom: 20px;
 }
 
+@media screen and (min-width:768px) {
+    .title{
+        font-size: 48px;
+        margin-bottom: 24px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .title{
+        width: 501px;
+    }
+}
+
+
+
 .description{
     font-weight: 400;
     font-size: 14px;
@@ -44,8 +81,31 @@
     margin-bottom: 40px;
 }
 
+@media screen and (min-width: 768px) {
+    .description{
+        font-size: 16px;
+        width: 454px;
+    }
+}
+
 .img{
     width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+    .img{
+        width: 633px;
+        height: 406px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .img{
+        display: block;
+        width: 100%;
+        max-width: 608px;
+        height: auto;
+    }
 }
 
 .link{
@@ -63,4 +123,11 @@
 
 .link:hover{
     background-color: var(--hoverGreen);
+}
+
+@media screen and (min-width:768px) {
+    .link{
+        width: 190px;
+        text-align: center;
+    }
 }

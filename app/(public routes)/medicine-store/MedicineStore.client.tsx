@@ -1,12 +1,12 @@
 'use client'
+
 import ListOfStores from '@/app/components/ListOfStores/ListOfStores'
 import css from './MedicineStorePage.module.css'
 import { useQuery } from '@tanstack/react-query'
-import { getMedicineStores } from '@/lib/api'
 import Loader from '@/app/components/Loader/Loader'
 import ErrorMessage from '@/app/components/ErrorMessage/ErrorMessage'
-
-
+import { getMedicineStores } from '@/lib/clientApi'
+import MedicineTabletStore from '@/app/components/MedicineTabletStore/MedicineTabletStore'
 
 const MedicineStoreClient = () => {
 
@@ -23,7 +23,10 @@ const MedicineStoreClient = () => {
             {isLoading && <Loader/>}
             {isError && <ErrorMessage title="Something went wrong" error={error} reset={refetch}/>}
 
-            <ListOfStores data={data ?? []} showAll/>
+            <div className={css.mobileStores}>
+                <ListOfStores data={data ?? []} showAll/>
+            </div>
+            <MedicineTabletStore data={data ?? []}/>
 
         </div>
     )

@@ -16,8 +16,20 @@ const AddPharmacyPromo = () => {
                 </div>
 
                 <picture>
+
                     <source 
-                        srcSet='/promo-mobile2x.webp 1x,
+                        srcSet='/Reviews-Desctop1x.webp 1x, 
+                        /Reviews-Desctop2x.webp 2x'
+                        media='(min-width: 1440px)'/>
+
+                     <source 
+                        srcSet="/Image-addPharmacy1x.webp 1x, 
+                        /Image-addPharmacy2x.webp 2x"
+                        media="(min-width: 768px)"
+                    />
+
+                    <source 
+                        srcSet='/promo-mobile1x.webp 1x,
                         /promo-mobile2x.webp 2x'
                         />
 
@@ -29,6 +41,7 @@ const AddPharmacyPromo = () => {
                     height={335}
                     loading="eager"/>    
                 </picture>
+
             </div>
 
             <div className={css.runningLine}>

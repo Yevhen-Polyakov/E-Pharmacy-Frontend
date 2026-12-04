@@ -5,58 +5,103 @@
   gap: 4px;
 }
 
-.pagination {
+.pagination{
   display: flex;
   justify-content: center;
-  gap: 4px;
-  margin: 16px 0;
+  gap: 17px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.pagination li {
+@media screen and (min-width: 768px) {
+  .pagination{
+    gap: 24px;
+  }
+}
+
+.pages,
+.pageNumbers {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media screen and (min-width: 768px) {
+  .pages,
+  .pageNumbers{
+    gap: 10px;
+  }
+}
+
+.pages li,
+.pageControl,
+.ellipsis {
     border-radius: 100%;
     border: 1px solid var(--paginationBorder);
-    cursor: pointer;
-    padding: 9px 13px;
     width: 35px;
     height: 35px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.pagination li a {
+.pages li,
+.pageControl {
+    cursor: pointer;
+}
+
+@media screen and (min-width: 768px) {
+  .pages li,
+  .pageControl,
+  .ellipsis {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.pages li a,
+.pageControl,
+.ellipsis {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    height: 100%;
-    text-decoration: none;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
     color: var(--medicine-stores);
 }
 
-.pagination li a.arrow,
-.edgeButton {
-    color: var(--medicine-stores);
+.pages li a {
+    width: 100%;
+    height: 100%;
 }
 
-.pagination li a.disabledArrow{
+@media screen and (min-width: 768px) {
+  .pages li a,
+  .pageControl,
+  .ellipsis {
+    font-size: 18px;
+  }
+}
+
+.pageControl:disabled{
     color: var(--grey);
+    cursor: default;
 }
 
-.pagination li:not(.disabled):hover {
+.pages li:hover,
+.pageControl:not(:disabled):hover {
   background-color: var(--hoverPagination);
 }
 
-.pagination li.disabled {
-  cursor: default;
+.pages li.active:hover {
+  background-color: var(--green);
 }
 
-.pagination li.active:hover {
-  background-color: var(--green);
+.pages li.hidden {
+  display: none;
 }
 
 .active {
