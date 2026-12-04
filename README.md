@@ -144,4 +144,4 @@ proxy.ts               Cart protection and cookie handling
 
 1. Make sure the backend is running and `NEXT_PUBLIC_BASE_URL` points to its address, not the frontend.
 2. Restart the development server after changing `.env.local`.
-3. If you have problems with the cart, check that the user is logged in and the backend is accessible. Error messages appear in the interface; request details are available in the browser developer tools and server logs.
+3. If you have problems with the cart, check that the user is logged in and the backend is accessible. Error messages appear in the interface; request details are available in the browser developer tools and server logs
