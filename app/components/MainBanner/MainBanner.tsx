@@ -3,12 +3,15 @@ import css from './MainBanner.module.css'
 
 const MainBanner = () => {
     return (
-        <section className={`${css.hero} container`}>
-          
-        <h1 className={css.title}>Your medication delivered</h1>
-        <p className={css.text}>Say goodbye to all your healthcare worries with us</p>
+        <section className={css.hero}>
+          <div className="container">
+            <div className={css.content}>
+                <h1 className={css.title}>Your medication delivered</h1>
+                <p className={css.text}>Say goodbye to all your healthcare worries with us</p>
+            
+            
 
-          <picture>
+            <picture>
             <source srcSet='/Hero-Desctop2x.webp'
                 media='(min-width: 1440px) and (min-resolution: 2dppx)' 
             />
@@ -37,8 +40,9 @@ const MainBanner = () => {
                 width={331}
                 height={312}
                 loading="eager"/>    
-          </picture>
-          
+            </picture>
+            </div>
+          </div>
         </section>
     )
 }

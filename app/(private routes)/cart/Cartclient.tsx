@@ -82,7 +82,8 @@ const CartClientPage = ()=> {
     }
 
     return(
-        <div className={`${css.cartWrap} container`}>
+        <section className={css.cartWrap}>
+            <div className="container">
             <h2 className={css.title}>Cart</h2>
 
             {isLoading && <Loader/>}
@@ -162,7 +163,8 @@ const CartClientPage = ()=> {
         )}
             
 
-        </div>
+            </div>
+        </section>
     )
 }
 

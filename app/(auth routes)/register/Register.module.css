@@ -1,13 +1,7 @@
 .registerPage{
     background-color: var(--silver-white);
     min-height: 100vh;
-}
-
-.content{
-    position: relative;
-    min-height: 100vh;
-    padding: 25px 100px;
-    margin: 0 auto;
+    padding-block: 25px;
 }
 
 .formLine{

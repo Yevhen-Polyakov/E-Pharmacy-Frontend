@@ -7,45 +7,43 @@ import AuthSection from "../AuthenticationLinks/AuthenticationLinks"
 
 const HeaderHome = () => {
     return (
-       <header className={`${css.header} container `}>
-            
+       <header className={css.header}>
+            <div className="container">
             <div className={css.headerWrap}>
-                <div className={css.wrapLogo}>
-                    <Link href="/" aria-label='Home'>
-                        <picture>
+                <Link href="/" aria-label='Home' className={css.wrapLogo}>
+                    <picture>
 
-                            <source srcSet="/logo-mobile2x.webp"
-                                media="(min-width: 768px) and (min-resolution: 2dppx)"
-                            />
+                        <source srcSet="/logo-mobile2x.webp"
+                            media="(min-width: 768px) and (min-resolution: 2dppx)"
+                        />
 
-                            <source srcSet="/logo-mobile1x.webp"
-                                media="(min-width: 768px)"
-                            />
+                        <source srcSet="/logo-mobile1x.webp"
+                            media="(min-width: 768px)"
+                        />
 
-                            <source 
-                                srcSet='/logo-mobile2x.webp'
-                                media='(min-resolution: 2dppx)'/>
+                        <source 
+                            srcSet='/logo-mobile2x.webp'
+                            media='(min-resolution: 2dppx)'/>
 
-                            <Image 
-                                className={css.logo}
-                                src='/logo-mobile1x.webp'
-                                alt='Hero Img'
-                                width={32}
-                                height={32}
-                                loading="eager"/>    
-                        </picture>
-                    </Link>
+                        <Image 
+                            className={css.logo}
+                            src='/logo-mobile1x.webp'
+                            alt='Hero Img'
+                            width={32}
+                            height={32}
+                            loading="eager"/>    
+                    </picture>
 
                     <span className={css.logoText}>E-Pharmacy</span>
 
-                </div>
+                </Link>
 
                 <UserNav onNavigate={() => undefined}/>
                  <AuthSection/>
 
                 <BurgerMenu iconVariant="burger"/>
             </div>
-            
+            </div>
         </header>
     )
 }

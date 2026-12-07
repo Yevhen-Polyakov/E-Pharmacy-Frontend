@@ -6,7 +6,7 @@ import Image from "next/image"
 const Register = () => {
     return (
         <div className={css.registerPage}>
-            <div className={css.content}>
+            <div className='container'>
                 <AuthSection>
                     <RegisterForm/>
                 </AuthSection>

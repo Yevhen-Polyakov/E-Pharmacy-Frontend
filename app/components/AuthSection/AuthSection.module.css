@@ -73,14 +73,15 @@
 
 .img{
     position: absolute;
-    top: -42%;
-    right: 6%;
+    top: -88px;
+    right: 20px;
 }
 
-@media (max-width: 365px) {
+@media (min-width: 365px) {
     .img {
-        top: -65%;
-        right: 3%;
+        top: -55px;
+        right: 20px;
+        
     }  
 }
 
@@ -88,12 +89,13 @@
     .img{
         width: 175px;
         height: 175px;
-        top: -38%;
-        right: 16%;
+        top: 0;
+        left: 0;
+        transform: translate(420px, -100px);
     }
 }
 
-@media screen and (min-width) {
+@media screen and (min-width: 1440px) {
     .img{
         right: 3%;
     }

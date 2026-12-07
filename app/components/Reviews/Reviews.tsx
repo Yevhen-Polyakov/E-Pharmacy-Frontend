@@ -15,7 +15,8 @@ const Reviews = () => {
     })
    
     return (
-        <section className={`${css.reviews} container`}>
+        <section className={css.reviews}>
+            <div className="container">
             <div className={css.textWrap}>
                 <h2 className={css.title}>Reviews</h2>
                 <p className={css.text}>Search for Medicine, Filter by your location</p>
@@ -49,6 +50,7 @@ const Reviews = () => {
                 
 
             </ul>
+            </div>
         </section>
     )
 }

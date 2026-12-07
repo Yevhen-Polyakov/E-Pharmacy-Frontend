@@ -6,7 +6,7 @@ import LoginForm from '@/app/components/LoginForm/LoginForm'
 const LoginPage = () => {
     return (
         <div className={css.registerPage}>
-            <div className={css.content}>
+            <div className='container'>
                 <AuthSection variant='login'>
                     <LoginForm redirectTo='/medicine'/>
                 </AuthSection>

@@ -3,8 +3,8 @@ import css from './PromoBanners.module.css'
 
 const PromoBanners = () => {
     return(
-        <section className={`${css.promo} container`}>
-
+        <section className={css.promo}>
+            <div className="container">
             <ul className={css.promoList}>
 
                 <li className={css.promoItem}>
@@ -49,7 +49,7 @@ const PromoBanners = () => {
                     </div>
                 </li>
             </ul>
-
+            </div>
         </section>
     )
 } 

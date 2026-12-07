@@ -1,73 +1,88 @@
 .hero{
     position: relative;
-    padding: 216px 0px 246px 0px;
+    padding: 197px 0px 246px 0px;
     background-color: var(--green);
 }
 
 @media screen and (min-width: 768px) {
     .hero{
-        padding: 186px 0px 256px 0px;
+        padding: 186px 0px 258px 0px;
     }
 }
 
 @media screen and (min-width: 1440px) {
     .hero{
         padding-block: 73px 146px;
-    }
-    
+    } 
 }
 
 .hero picture {
     display: block;
 }
 
+.content{
+    position: relative;
+    width: 100%;
+    height: 312px;
+}
+
+@media screen and (min-width: 768px) {
+    .content{
+        height: 508px;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .content{
+        
+        
+    }
+}
+
 .title{
     position: absolute;
-    top: 235px;
-    left: 20px;
+    top: 20px;
+    left: 15px;
     font-weight: 600;
     font-size: 50px;
     line-height: 1;
     color: var(--white);
-    width: 293px;
+    max-width: 293px;
     z-index: 10;
 }
 
 @media screen and (min-width:768px) {
     .title{
-        position: absolute;
-        top: 326px;
-        left: 63px;
+        top: 140px;
+        left: 66px;
         font-size: 74px;
-        width: 609px;
+        max-width: 609px;
     }
 }
 
 @media screen and (min-width: 1440px) {
     .title{
-        top:212px;
-        left: calc(50% + 63px);
-        transform: translateX(-57%);
+        top: 145px;
+        left: 245px;
     }
 }
 
 .text{
     position: absolute;
-    top: 400px;
-    right: 20px;
+    top: 180px;
+    right: -10px;
     font-weight: 400;
     font-size: 12px;
     line-height: 1.3;
     color: var(--white);
     width: 156px; 
-    z-index: 10; 
+    z-index: 10;
 }
 
 @media screen and (min-width: 768px) {
     .text{
-        position: absolute;
-        top: 495px;
-        right: 120px;
+        top: 315px;
+        right: 50px;
         font-size: 16px;
         width: 207px;
     }
@@ -75,12 +90,15 @@
 
 @media screen and (min-width: 1440px) {
     .text{
-        top: 380px;
-        right: 420px;
+        top: 300px;
+        right: 350px;
     }
 }
 
 .img {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
     max-width: 331px;
@@ -92,14 +110,14 @@
     .img{
         max-width: 704px;
         height: 508px;
-        transform: translate(28px) ;  
+        transform: translate(28px, 0);  
     }
 }
 
 @media screen and (min-width: 1440px) {
     .img{
-       min-width: 749px;
-        height: 504px;
-        margin: 0 auto;
+        max-width: none;
+        width: 749px;
+        transform: translate(25%);
     }
 }

@@ -13,31 +13,30 @@ const Footer = () => {
     }
 
     return (
-        <footer className={`${css.footer} container`}>
+        <footer className={css.footer}>
+            <div className="container">
             <div className={css.headerFooter}>
                 <div className={css.textWrap}>
-                    <div className={css.logoWrap}>
-                        <Link href='/' aria-label='Home'>
-                            <picture>
-                                <source srcSet="/logo-mobile2x.webp"
-                                    media="(min-width: 768px) and (min-resolution: 2dppx)"
-                                />
+                    <Link href='/' aria-label='Home' className={css.logoWrap}>
+                        <picture>
+                            <source srcSet="/logo-mobile2x.webp"
+                                media="(min-width: 768px) and (min-resolution: 2dppx)"
+                            />
 
-                                <source 
-                                    srcSet='/logo-mobile2x.webp'
-                                    media='(min-resolution: 2dppx)'/>
+                            <source 
+                                srcSet='/logo-mobile2x.webp'
+                                media='(min-resolution: 2dppx)'/>
 
-                                <Image 
-                                    className={css.logoImg}
-                                    src='/logo-mobile1x.webp'
-                                    alt='Hero Img'
-                                    width={32}
-                                    height={32}
-                                    loading="eager"/>    
-                            </picture>
-                        </Link>
+                            <Image 
+                                className={css.logoImg}
+                                src='/logo-mobile1x.webp'
+                                alt='Hero Img'
+                                width={32}
+                                height={32}
+                                loading="eager"/>    
+                        </picture>
                         <span className={css.span}>E-Pharmacy</span>
-                    </div>
+                    </Link>
 
                     <p className={css.text}>Get the medicine to help you feel better, get back to your active life, and enjoy every moment.</p>
                 </div>
@@ -75,13 +74,13 @@ const Footer = () => {
 
                         <ul className={css.listSocialNetworks}>
                             <li className={css.network}>
-                               <Link href="https://www.instagram.com/" target="_blank">
+                               <Link href="https://www.facebook.com/" target="_blank">
                                     <Icon variant='facebook'/>
                                 </Link> 
                             </li>
 
                             <li className={css.network}>
-                                <Link href="https://www.facebook.com/" target="_blank">
+                                <Link href="https://www.instagram.com/" target="_blank">
                                     <Icon variant='instagram'/>
                                 </Link>
                             </li>
@@ -97,8 +96,7 @@ const Footer = () => {
             <div className={css.line}></div>
 
             <p className={css.textLicense}>© E-Pharmacy 2023. All Rights Reserved  <span className={css.spanLine}></span>  <Link href='#'>Privacy Policy</Link>  <span className={css.spanLine}></span> <Link href='#'>Terms & Conditions</Link></p>
-
-
+            </div>
         </footer>
     )
 }

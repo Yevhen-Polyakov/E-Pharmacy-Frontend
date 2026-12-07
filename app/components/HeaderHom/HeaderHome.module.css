@@ -20,6 +20,9 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-right: auto;
+    text-decoration: none;
+    color: inherit;
 }
 
 .logo{

@@ -14,7 +14,6 @@ import Icon from '@/app/components/Icon/Icon'
 import useModalStore from '@/lib/store/modalStore'
 import { useAuthstore } from '@/lib/store/authStore'
 import toast from 'react-hot-toast'
-import { useRouter } from 'next/navigation'
 import axios from 'axios'
 
 
@@ -27,7 +26,6 @@ const ProductDetailsClient = ({id}:Props) => {
     const [isActive, setIsActive]= useState<'description' | 'reviews'>('description')
     const openModal = useModalStore((state)=> state.openModal)
     const isAuthenticated  = useAuthstore((state)=> state.isAuthenticated)
-    const router = useRouter()
     const queryClient = useQueryClient()
 
     const increment = () => {
@@ -71,7 +69,6 @@ const ProductDetailsClient = ({id}:Props) => {
            
            await mutation.mutateAsync({productId, products: String(quantity)})
             toast.success('product added')
-            router.push('/cart')
 
         }catch(addError){
             console.error('Add to cart error:', addError)
@@ -83,16 +80,25 @@ const ProductDetailsClient = ({id}:Props) => {
     }
        
     if (isLoading) {
-        return <div className={`${css.wrap} container`}>Loading product...</div>
+        return <section className={css.wrap}>
+            <div className="container">
+            Loading product...
+            </div>
+        </section>
     }
 
     if (error) {
         console.error('Product fetch error:', error);
-        return <div className={`${css.wrap} container`}><NoProductsFound/></div>
+        return <section className={css.wrap}>
+            <div className="container">
+            <NoProductsFound/>
+            </div>
+        </section>
     }
 
     return(
-        <div className={`${css.wrap} container`}>
+        <section className={css.wrap}>
+            <div className="container">
             {!product ? <NoProductsFound/> :
 
             <div className={css.productCard}>
@@ -217,7 +223,8 @@ const ProductDetailsClient = ({id}:Props) => {
                 </div>
             </div>
          }
-       </div> 
+            </div>
+        </section>
 
     )
 }

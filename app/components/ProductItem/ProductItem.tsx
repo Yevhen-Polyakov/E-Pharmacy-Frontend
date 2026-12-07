@@ -32,7 +32,6 @@ const ProductItem = ({product}: Props)=> {
         })
         
         toast.success('Product added to cart!')
-        router.push('/cart')
        },
 
         onError: () => {

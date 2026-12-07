@@ -16,7 +16,8 @@ const MedicineStores = () => {
     });
    
     return(
-        <section className={`${css.medicineStores} container`}>
+        <section className={css.medicineStores}>
+            <div className="container">
             <div className={css.textWrap}>
                 <h2 className={css.title}>Your Nearest Medicine Store</h2>
                 <p className={css.text}>Search for Medicine, Filter by your location</p>
@@ -31,8 +32,7 @@ const MedicineStores = () => {
                 />
             )}
             {!isLoading && !isError && <ListOfStores data={data ?? []}/>}
-
-
+            </div>
         </section>
     )
 }

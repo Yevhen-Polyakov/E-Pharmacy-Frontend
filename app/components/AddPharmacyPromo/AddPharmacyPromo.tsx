@@ -5,7 +5,8 @@ import RunningLine from '../RunningLine/RunningLine'
 
 const AddPharmacyPromo = () => {
     return (
-        <section className={`${css.addPharmacy} container`}>
+        <section className={css.addPharmacy}>
+            <div className="container">
             <div className={css.wrap}>
                 <div className={css.info}>
                     <div className={css.textWrap}>
@@ -46,6 +47,7 @@ const AddPharmacyPromo = () => {
 
             <div className={css.runningLine}>
                 <RunningLine/>
+            </div>
             </div>
         </section>
     )

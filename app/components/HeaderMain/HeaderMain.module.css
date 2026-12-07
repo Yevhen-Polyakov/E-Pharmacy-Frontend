@@ -6,6 +6,12 @@
     --auth-hover-background: var(--green);
 }
 
+@media screen and (min-width: 768px) {
+    .header{
+        padding-top: 28px;
+    }
+}
+
 .headerWrap{
     display: flex;
     align-items: center;
@@ -22,6 +28,8 @@
     align-items: center;
     gap: 12px;
     margin-right: auto;
+    text-decoration: none;
+    color: inherit;
 }
 
 @media screen and (min-width: 768px) {

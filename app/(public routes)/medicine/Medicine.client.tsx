@@ -48,7 +48,8 @@ const MedicineClient = () => {
     const totalPages = data?.totalPages ?? 0
 
     return (
-        <div className={`${css.medicine} container`}>
+        <section className={css.medicine}>
+            <div className="container">
             <h2 className={css.title}>Medicine </h2>
 
             <MedicineFilters
@@ -77,7 +78,8 @@ const MedicineClient = () => {
                     onPageChange={setCurrentPage}/>
             )}
 
-        </div>
+            </div>
+        </section>
     )
 }
 

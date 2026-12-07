@@ -16,8 +16,8 @@ const MedicineStoreClient = () => {
     })
 
     return (
-        <div className={`${css.medicineStore} container`}>
-
+        <section className={css.medicineStore}>
+            <div className="container">
             <h2 className={css.title}>Medicine store</h2>
 
             {isLoading && <Loader/>}
@@ -27,8 +27,8 @@ const MedicineStoreClient = () => {
                 <ListOfStores data={data ?? []} showAll/>
             </div>
             <MedicineTabletStore data={data ?? []}/>
-
-        </div>
+            </div>
+        </section>
     )
 }
 
