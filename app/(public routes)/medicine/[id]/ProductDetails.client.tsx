@@ -29,12 +29,10 @@ const ProductDetailsClient = ({id}:Props) => {
     const queryClient = useQueryClient()
 
     const increment = () => {
-        console.log('plus')
         setQuantity(prev => prev + 1)
     }
 
     const decrement = ()=> {
-        console.log('minus')
         setQuantity(prev => Math.max(1, prev -1))
     }
 
@@ -71,7 +69,6 @@ const ProductDetailsClient = ({id}:Props) => {
             toast.success('product added')
 
         }catch(addError){
-            console.error('Add to cart error:', addError)
             const message = axios.isAxiosError<{ error?: string }>(addError)
                 ? addError.response?.data?.error ?? 'Failed to add product'
                 : 'Failed to add product'
