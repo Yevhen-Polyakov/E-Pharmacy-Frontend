@@ -24,6 +24,10 @@
     color: var(--white);
 }
 
+.filter:hover{
+    background-color: var(--hoverGreen);
+}
+
 .addCard{
     background-color: var(--green);
     border-radius: 24px;
@@ -35,6 +39,10 @@
     line-height: 1;
     text-align: center;
     color: var(--white);
+}
+
+.addCard:hover{
+    background-color: var(--hoverGreen);
 }
 
 .edgeButton {

@@ -22,18 +22,17 @@
 @media screen and (min-width: 1440px) {
     .wrap:not(.inBurgerMenu) .list{
         flex-direction: row;
-        gap: 0;
+        gap: 14px;
     }
 }
 
 .item {
-    border: 1px solid transparent;
-    border-radius: 60px;
+    max-width: 119px;
     font-weight: 400;
     font-size: 14px;
     line-height: 1;
     color: var(--auth-links-color, var(--textAuth));
-    text-decoration: underline;
+    text-decoration: none;
     cursor: pointer;
 }
 
@@ -43,12 +42,31 @@
     }   
 }
 
-.item:hover{
-    text-decoration: none;
-    border-color: var(--borderAuth);
+.register{
+    border: 1px solid var(--borderAuth, var(--green));
+    padding: 16px 32px;
+    border-radius: 60px;
 }
 
-.wrap:not(.inBurgerMenu) .item:hover{
-    color: var(--auth-hover-color, var(--auth-links-color, var(--textAuth)));
-    background-color: var(--auth-hover-background, transparent);
+.register:hover{
+    background-color: var(--white);
+    color: var(--hoverGreen);
 }
+
+.login{
+    text-decoration: underline;
+    
+}
+
+.login:hover{
+    text-decoration: none;  
+}
+
+.mainPage .login:hover {
+    color: var(--hoverGreen);
+}
+
+.mainPage .register{
+    border: 1px solid var(--green);
+}
+

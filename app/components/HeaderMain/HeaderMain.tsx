@@ -31,7 +31,7 @@ const HeaderMain = () => {
                     </Link>
                     <UserNav onNavigate={() => undefined}/>
                     <UserBar/>
-                    <AuthSection/>
+                    <AuthSection isMainPage={true}/>
 
                     <BurgerMenu iconVariant="burgerGreen"/>
                 </div>

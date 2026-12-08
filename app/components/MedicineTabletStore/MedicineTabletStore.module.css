@@ -169,3 +169,7 @@
     text-align: center;
     background-color: var(--green);
 }
+
+.link:hover{
+    background-color: var(--hoverGreen);
+}

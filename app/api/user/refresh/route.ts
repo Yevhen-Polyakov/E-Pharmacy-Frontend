@@ -17,9 +17,10 @@ export async function GET(request: NextRequest){
 
         if(refreshToken){
             try {
+                const cookieHeader = request.headers.get('cookie') || ''
                 const apiRes = await api.post('/user/refresh', null, {
                     headers:{
-                        Cookie: cookieStore.toString()
+                        Cookie: cookieHeader
                     }
                 })
 
